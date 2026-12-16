@@ -4,6 +4,7 @@ R = pathlib.Path(__file__).resolve().parent.parent
 T, A = R/"tools", R/"assets"
 b64 = lambda p: base64.b64encode((T/p).read_bytes()).decode()
 FONT = '@font-face{font-family:F;src:url(data:font/woff2;base64,%s) format("woff2")}text{font-family:F,"Trebuchet MS",sans-serif;font-weight:600}' % b64("fredoka.woff2")
+MONO = FONT.replace("fredoka","x").replace(b64("fredoka.woff2"), b64("jetbrains.woff2")).replace('"Trebuchet MS",sans-serif', '"JetBrains Mono",Consolas,monospace').replace("font-weight:600","font-weight:700")
 INK, HOT, PINK = "#6B2148", "#E8478F", "#FF8FBD"
 CSS = """
 .tw{animation:tw 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -38,29 +39,24 @@ def face(fur, inner, d):
 def paw(x, y, s, c, o=1, rot=0):
     return (f'<g transform="translate({x} {y}) rotate({rot}) scale({s})" fill="{c}" opacity="{o}"><path d="M0 0C7 0 12 7 10 12C8 17 3 14 0 14S-8 17-10 12C-12 7-7 0 0 0Z"/>'
             '<ellipse cx="-11" cy="-1" rx="3.6" ry="5" transform="rotate(-25 -11 -1)"/><ellipse cx="-4.5" cy="-7" rx="3.7" ry="5.2"/><ellipse cx="4.5" cy="-7" rx="3.7" ry="5.2"/><ellipse cx="11" cy="-1" rx="3.6" ry="5" transform="rotate(25 11 -1)"/></g>')
-def svg(w, h, body, extra=""):
-    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><style>{FONT}{CSS}{extra}</style>{body}</svg>'
+def svg(w, h, body, extra="", font=None):
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><style>{font or FONT}{CSS}{extra}</style>{body}</svg>'
 
-# ---------- banner ----------
+# ---------- banner (sem fundo; funciona no tema claro e no escuro) ----------
 Y = 306
-wire = f'M0 {Y}H300l8-15 15 30 15-30 15 30 15-30 15 30 8-15H938V232'
-traces = "".join(f'<path d="{d}"/>' for d in ["M1000 30H880l-14 14H800","M1000 58H930l-26 26H880","M0 40H54l22-22H180"])
-pads = "".join(f'<circle cx="{x}" cy="{y}" r="6"/>' for x,y in [(794,44),(874,84),(186,18)])
-b = ['<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#FFE6F1"/><stop offset="1" stop-color="#FFBAD7"/></linearGradient>'
-     '<clipPath id="r"><rect width="1000" height="350" rx="28"/></clipPath><clipPath id="p"><circle cx="168" cy="166" r="96"/></clipPath></defs>'
-     '<g clip-path="url(#r)"><rect width="1000" height="350" fill="url(#g)"/>',
-     f'<g fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" opacity=".75">{traces}{pads}</g>']
-# foto
-b.append(f'<circle cx="168" cy="166" r="108" fill="{PINK}"/><circle cx="168" cy="166" r="101" fill="#fff"/>'
-         f'<image href="data:image/jpeg;base64,{b64("avatar.jpg")}" x="72" y="70" width="192" height="192" clip-path="url(#p)"/>')
-b.append(f'<text x="312" y="134" font-size="72" fill="{HOT}">Fabrícia Astrid</text>'
-         f'<text x="316" y="182" font-size="29" fill="{INK}">Engenharia Elétrica · IFBA</text>'
-         f'<text x="316" y="220" font-size="25" fill="{INK}">Robótica no GIPAR</text>')
-b.append(f'<path d="{wire}" fill="none" stroke="{INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path class="cur" d="{wire}" fill="none" stroke="#FFF3A8" stroke-width="9" stroke-linecap="round"/>')
+wire = f'M8 {Y}H300l8-15 15 30 15-30 15 30 15-30 15 30 8-15H938V232'
+traces = "".join(f'<path d="{d}"/>' for d in ["M996 30H880l-14 14H800","M996 58H930l-26 26H880"])
+pads = "".join(f'<circle cx="{x}" cy="{y}" r="6"/>' for x,y in [(794,44),(874,84)])
+b = [f'<g fill="none" stroke="{PINK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity=".6">{traces}{pads}</g>']
+b.append(f'<text x="10" y="52" font-size="25" fill="{PINK}">fab@gipar:~$ whoami</text>'
+         f'<text x="6" y="142" font-size="88" fill="{HOT}" textLength="528" lengthAdjust="spacingAndGlyphs">Fab Castel</text><rect class="caret" x="548" y="76" width="36" height="70" fill="{HOT}"/>'
+         f'<text x="10" y="194" font-size="29" fill="{HOT}">&gt; Engenharia Elétrica · IFBA</text>'
+         f'<text x="10" y="234" font-size="29" fill="{HOT}">&gt; Robótica · GIPAR</text>')
+b.append(f'<path d="{wire}" fill="none" stroke="{HOT}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path class="cur" d="{wire}" fill="none" stroke="#FFD34E" stroke-width="10" stroke-linecap="round"/>')
 # lampada coracao
-b.append(f'<g transform="translate(938 206)"><circle class="glow" r="50" cy="-12" fill="#FFF3A8"/><path d="M0 14C-40-10-28-42-9-38Q-2-37 0-29Q2-37 9-38C28-42 40-10 0 14Z" fill="{HOT}"/><path d="M-17-19Q-17-28-9-29" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="-9" y="11" width="18" height="17" rx="4" fill="{INK}"/><path d="M-9 19.500H9" stroke="{PINK}" stroke-width="2.500"/></g>')
+b.append(f'<g transform="translate(938 206)"><circle class="glow" r="50" cy="-12" fill="#FFD34E" fill-opacity=".45"/><path d="M0 14C-40-10-28-42-9-38Q-2-37 0-29Q2-37 9-38C28-42 40-10 0 14Z" fill="{HOT}"/><path d="M-17-19Q-17-28-9-29" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="-9" y="11" width="18" height="17" rx="4" fill="{PINK}"/><path d="M-9 19.500H9" stroke="{HOT}" stroke-width="2.500"/></g>')
 # gata sentada no fio
-W, S = "#FFFFFF", "#FFD9E8"
+W, S = "#FFE3EF", "#FFC4DC"
 b.append(f'<g transform="translate(800 {Y})"><g class="tail" style="transform-origin:34px -12px"><path d="M30-12C74-8 84-40 66-58" fill="none" stroke="{W}" stroke-width="15" stroke-linecap="round"/><path d="M71-50L66-58" stroke="{PINK}" stroke-width="15" stroke-linecap="round"/></g>'
          f'<path d="M-36 0C-46-46-28-84 0-84S46-46 36 0Z" fill="{W}"/><ellipse cx="0" cy="-30" rx="19" ry="25" fill="{S}"/><ellipse cx="-15" cy="-4" rx="14" ry="8" fill="{W}" stroke="{S}" stroke-width="2.500"/><ellipse cx="15" cy="-4" rx="14" ry="8" fill="{W}" stroke="{S}" stroke-width="2.500"/>'
          f'<g transform="translate(0 -104) scale(1.12)">{face(W, PINK, 0)}{bow(27,-39,.62,18)}</g></g>')
@@ -69,51 +65,31 @@ G = "#B98AA5"
 b.append(f'<g transform="translate(590 {Y})"><path d="M-44-4C-74-2-76-30-62-38" fill="none" stroke="{G}" stroke-width="11" stroke-linecap="round"/><path d="M-50 0C-54-38-22-46 4-42S34-18 32 0Z" fill="{G}"/><ellipse cx="-30" cy="-4" rx="14" ry="7" fill="#CFA6BD"/>'
          f'<g transform="translate(14 -44) scale(.82)">{face(G, "#FFC4DC", 2.1)}</g><g class="bat" style="transform-origin:26px -10px"><path d="M26-9L52-17" stroke="#CFA6BD" stroke-width="13" stroke-linecap="round"/></g>'
          f'<g transform="translate(84 -25)"><circle r="24" fill="{HOT}"/><g fill="none" stroke="#FFC4DC" stroke-width="3.200" stroke-linecap="round"><path d="M-20-8Q0-24 19-10M-23 2Q0-14 23 0M-21 11Q0-4 21 10M-13 19Q0 9 13 19"/></g></g></g>')
-for a in [(300,52,13,0,"#fff"),(560,40,10,.7,HOT),(716,186,12,1.3,"#fff"),(690,44,9,1.9,"#fff"),(36,226,14,.4,"#fff"),(48,110,9,1.6,HOT),(290,262,11,2.2,"#fff"),(880,180,12,.9,"#fff"),(970,96,10,2.5,HOT),(660,220,9,.2,HOT),(470,262,10,1.1,"#fff")]: b.append(star(*a))
-b.append('</g>')
-(A/"banner.svg").write_text(svg(1000, 350, "".join(b)))
+for a in [(660,60,12,0,PINK),(716,186,11,1.3,PINK),(880,180,12,.9,"#FFD34E"),(660,220,8,.2,HOT),(970,120,9,2.5,HOT),(470,262,9,1.1,PINK)]: b.append(star(*a))
+(A/"banner.svg").write_text(svg(1000, 345, "".join(b), ".caret{animation:ct 1.1s steps(1) infinite}@keyframes ct{50%{opacity:0}}", MONO))
 
 # ---------- digitacao ----------
-PH = ["Entre circuitos e gatinhos", "Engenharia Elétrica no IFBA", "Robótica no GIPAR", "ROS 2 · Gazebo · QiBuilder · Revit"]
+PH = ["ROS 2 · Gazebo · Python · C++", "Projetos em QiBuilder e Revit", "Pesquisa em robótica no GIPAR", "Projeto em parceria com a Embrapii"]
 D, n, o = 14.0, len(PH), []
 for i, t in enumerate(PH):
-    w = len(t)*11.4; x = (600-w)/2; s = i/n; k = [s, s+.1, s+.205, s+.235]
+    w = len(t)*13.2; x = (600-w)/2; s = i/n; k = [s, s+.1, s+.205, s+.235]
     kt = "0;" + ";".join(f"{v:.4f}" for v in k) + ";1"
     an = lambda attr, a, z: f'<animate attributeName="{attr}" dur="{D}s" repeatCount="indefinite" values="{a};{a};{z};{z};{a};{a}" keyTimes="{kt}"/>'
     o.append(f'<clipPath id="c{i}"><rect x="{x:.1f}" width="0" height="42">{an("width",0,round(w+2,1))}</rect></clipPath>'
              f'<text x="{x:.1f}" y="28" textLength="{w:.1f}" lengthAdjust="spacingAndGlyphs" clip-path="url(#c{i})">{t}</text>'
-             f'<g opacity="0">{paw(0,18,.62,HOT)}<animateTransform attributeName="transform" type="translate" dur="{D}s" repeatCount="indefinite" values="{x+12:.1f};{x+12:.1f};{x+w+12:.1f};{x+w+12:.1f};{x+12:.1f};{x+12:.1f}" keyTimes="{kt}"/>'
+             f'<g opacity="0"><rect x="-8" y="10" width="11" height="23" fill="{HOT}"/><animateTransform attributeName="transform" type="translate" dur="{D}s" repeatCount="indefinite" values="{x+12:.1f};{x+12:.1f};{x+w+12:.1f};{x+w+12:.1f};{x+12:.1f};{x+12:.1f}" keyTimes="{kt}"/>'
              f'<animate attributeName="opacity" calcMode="discrete" dur="{D}s" repeatCount="indefinite" values="0;1;0" keyTimes="0;{k[0]:.4f};{k[3]:.4f}"/></g>')
-(A/"typing.svg").write_text(svg(600, 42, "".join(o), f"text{{font-size:22px;fill:{HOT}}}"))
+(A/"typing.svg").write_text(svg(600, 42, "".join(o), f"text{{font-size:22px;fill:{HOT}}}", MONO))
 
 # ---------- divisoria ----------
 p = "M0 24H330l6-11 12 22 12-22 12 22 12-22 12 22 6-11H598l6-11 12 22 12-22 12 22 12-22 12 22 6-11H1000"
 (A/"divider.svg").write_text(svg(1000, 48, f'<path d="{p}" fill="none" stroke="{PINK}" stroke-width="3.500" stroke-linejoin="round"/><path class="cur" d="{p}" fill="none" stroke="{HOT}" stroke-width="7" stroke-linecap="round"/>'
     + paw(500,18,1.05,HOT) + star(455,12,8,.3,PINK) + star(545,34,8,1.4,PINK)))
 
-# ---------- ferramentas: teclas com orelhinha ----------
-ic = lambda f: re.search(r' d="([^"]+)"', (T/f).read_text()).group(1)
-cube = f'<g fill="none" stroke="{HOT}" stroke-width="5" stroke-linejoin="round"><path d="M0-34L30-17V17L0 34L-30 17V-17Z" fill="#FFD9E8"/><path d="M-30-17L0 0L30-17M0 0V34"/></g>'
-tools = [("ROS 2","robótica",f'<path transform="translate(-30 -30) scale(2.5)" fill="{HOT}" d="{ic("ros.svg")}"/>'),
-         ("Gazebo","simulação",cube),
-         ("QiBuilder","instalações",f'<path d="M6-38L-22 6H-3L-8 38L22-8H3Z" fill="{HOT}" stroke="{HOT}" stroke-width="5" stroke-linejoin="round"/>'),
-         ("Revit","BIM",f'<path transform="translate(-30 -30) scale(2.5)" fill="{HOT}" d="{ic("revit.svg")}"/>')]
-b = []
-for i,(nm,sub,g) in enumerate(tools):
-    x = 125+i*250
-    b.append(f'<g transform="translate({x} 0)"><path d="M-98 74L-92 20Q-90 8-79 15L-34 44ZM98 74L92 20Q90 8 79 15L34 44Z" fill="{PINK}"/><path d="M-84 46L-81 28L-60 42ZM84 46L81 28L60 42Z" fill="#FFE0EC"/>'
-             f'<rect x="-104" y="42" width="208" height="196" rx="40" fill="{PINK}"/><rect x="-97" y="49" width="194" height="182" rx="34" fill="#FFF1F7"/><g transform="translate(0 104)">{g}</g>'
-             f'<text y="182" text-anchor="middle" font-size="31" fill="{INK}">{nm}</text><text y="212" text-anchor="middle" font-size="23" fill="#B0447A">{sub}</text></g>' + star(x+74,76,10,i*.7,PINK))
-(A/"tools.svg").write_text(svg(1000, 246, "".join(b)))
-
-# ---------- linguagens ----------
-langs = [("Python","python"),("C++","cplusplus"),("C","c"),("Java","openjdk"),("JavaScript","javascript"),
-         ("HTML","html5"),("CSS","css"),("Arduino","arduino"),("Linux","linux"),("Git","git")]
-b = []
-for i,(nm,f) in enumerate(langs):
-    x, y = 100+(i%5)*200, (i//5)*206
-    b.append(f'<g transform="translate({x} {y})"><path d="M-80 62L-76 17Q-74 6-64 12L-28 36ZM80 62L76 17Q74 6 64 12L28 36Z" fill="{PINK}"/><path d="M-69 38L-67 24L-50 35ZM69 38L67 24L50 35Z" fill="#FFE0EC"/>'
-             f'<rect x="-85" y="35" width="170" height="158" rx="34" fill="{PINK}"/><rect x="-79" y="41" width="158" height="146" rx="29" fill="#FFF1F7"/>'
-             f'<path transform="translate(-32 58) scale(2.67)" fill="{HOT}" d="{ic(f+".svg")}"/>'
-             f'<text y="166" text-anchor="middle" font-size="27" fill="{INK}">{nm}</text></g>' + star(x+60,y+64,8,i*.5,PINK))
-(A/"languages.svg").write_text(svg(1000, 402, "".join(b)))
+# ---------- ferramentas que nao existem no skillicons.dev, no mesmo formato ----------
+gz = re.search(r"<svg[^>]*>(.*)</svg>", (T/"gazebo.svg").read_text(), re.S).group(1)
+tools = {"gazebo": f'<g transform="translate(40 40) scale(1.375)">{gz}</g>',
+         "qibuilder": f'<image href="data:image/png;base64,{b64("qibuilder.png")}" x="44" y="40" width="168" height="176"/>',
+         "revit": f'<path transform="translate(50 50) scale(6.5)" fill="#3D8BFF" d="{re.search(r' d="([^"]+)"', (T/"revit.svg").read_text()).group(1)}"/>'}
+for n, g in tools.items():
+    (A/f"{n}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 256 256"><rect width="256" height="256" rx="60" fill="#242938"/>{g}</svg>')
