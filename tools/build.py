@@ -44,20 +44,18 @@ def svg(w, h, body, extra=""):
 # ---------- banner ----------
 Y = 306
 wire = f'M0 {Y}H300l8-15 15 30 15-30 15 30 15-30 15 30 8-15H938V232'
-traces = "".join(f'<path d="{d}"/>' for d in ["M1000 44H900l-26 26H760","M1000 72H930l-40 40H838","M0 40H54l22-22H180"])
-pads = "".join(f'<circle cx="{x}" cy="{y}" r="6"/>' for x,y in [(754,70),(832,112),(186,18)])
+traces = "".join(f'<path d="{d}"/>' for d in ["M1000 30H880l-14 14H800","M1000 58H930l-26 26H880","M0 40H54l22-22H180"])
+pads = "".join(f'<circle cx="{x}" cy="{y}" r="6"/>' for x,y in [(794,44),(874,84),(186,18)])
 b = ['<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#FFE6F1"/><stop offset="1" stop-color="#FFBAD7"/></linearGradient>'
      '<clipPath id="r"><rect width="1000" height="350" rx="28"/></clipPath><clipPath id="p"><circle cx="168" cy="166" r="96"/></clipPath></defs>'
      '<g clip-path="url(#r)"><rect width="1000" height="350" fill="url(#g)"/>',
      f'<g fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" opacity=".75">{traces}{pads}</g>']
-# foto com orelhinhas
-b.append(f'<g stroke-linejoin="round"><path d="M78 122L74 36Q75 26 84 31L146 66ZM258 122L262 36Q261 26 252 31L190 66Z" fill="{PINK}" stroke="{PINK}" stroke-width="10"/><path d="M90 88L88 52L118 69ZM246 88L248 52L218 69Z" fill="#FFE0EC"/></g>'
-         f'<circle cx="168" cy="166" r="108" fill="{PINK}"/><circle cx="168" cy="166" r="101" fill="#fff"/>'
+# foto
+b.append(f'<circle cx="168" cy="166" r="108" fill="{PINK}"/><circle cx="168" cy="166" r="101" fill="#fff"/>'
          f'<image href="data:image/jpeg;base64,{b64("avatar.jpg")}" x="72" y="70" width="192" height="192" clip-path="url(#p)"/>')
-b.append(bow(246, 82, 1.15, 24))
-b.append(f'<text x="312" y="142" font-size="84" fill="{HOT}">FabCastel</text>'
-         f'<text x="316" y="188" font-size="29" fill="{INK}">Engenharia Elétrica · IFBA</text>'
-         f'<text x="316" y="226" font-size="25" fill="{INK}">Robótica no GIPAR</text>')
+b.append(f'<text x="312" y="134" font-size="72" fill="{HOT}">Fabrícia Astrid</text>'
+         f'<text x="316" y="182" font-size="29" fill="{INK}">Engenharia Elétrica · IFBA</text>'
+         f'<text x="316" y="220" font-size="25" fill="{INK}">Robótica no GIPAR</text>')
 b.append(f'<path d="{wire}" fill="none" stroke="{INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path class="cur" d="{wire}" fill="none" stroke="#FFF3A8" stroke-width="9" stroke-linecap="round"/>')
 # lampada coracao
 b.append(f'<g transform="translate(938 206)"><circle class="glow" r="50" cy="-12" fill="#FFF3A8"/><path d="M0 14C-40-10-28-42-9-38Q-2-37 0-29Q2-37 9-38C28-42 40-10 0 14Z" fill="{HOT}"/><path d="M-17-19Q-17-28-9-29" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="-9" y="11" width="18" height="17" rx="4" fill="{INK}"/><path d="M-9 19.500H9" stroke="{PINK}" stroke-width="2.500"/></g>')
@@ -71,7 +69,7 @@ G = "#B98AA5"
 b.append(f'<g transform="translate(590 {Y})"><path d="M-44-4C-74-2-76-30-62-38" fill="none" stroke="{G}" stroke-width="11" stroke-linecap="round"/><path d="M-50 0C-54-38-22-46 4-42S34-18 32 0Z" fill="{G}"/><ellipse cx="-30" cy="-4" rx="14" ry="7" fill="#CFA6BD"/>'
          f'<g transform="translate(14 -44) scale(.82)">{face(G, "#FFC4DC", 2.1)}</g><g class="bat" style="transform-origin:26px -10px"><path d="M26-9L52-17" stroke="#CFA6BD" stroke-width="13" stroke-linecap="round"/></g>'
          f'<g transform="translate(84 -25)"><circle r="24" fill="{HOT}"/><g fill="none" stroke="#FFC4DC" stroke-width="3.200" stroke-linecap="round"><path d="M-20-8Q0-24 19-10M-23 2Q0-14 23 0M-21 11Q0-4 21 10M-13 19Q0 9 13 19"/></g></g></g>')
-for a in [(300,52,13,0,"#fff"),(560,40,10,.7,HOT),(728,132,12,1.3,"#fff"),(720,36,9,1.9,"#fff"),(36,226,14,.4,"#fff"),(48,110,9,1.6,HOT),(290,262,11,2.2,"#fff"),(880,180,12,.9,"#fff"),(970,96,10,2.5,HOT),(660,220,9,.2,HOT),(470,262,10,1.1,"#fff")]: b.append(star(*a))
+for a in [(300,52,13,0,"#fff"),(560,40,10,.7,HOT),(716,186,12,1.3,"#fff"),(690,44,9,1.9,"#fff"),(36,226,14,.4,"#fff"),(48,110,9,1.6,HOT),(290,262,11,2.2,"#fff"),(880,180,12,.9,"#fff"),(970,96,10,2.5,HOT),(660,220,9,.2,HOT),(470,262,10,1.1,"#fff")]: b.append(star(*a))
 b.append('</g>')
 (A/"banner.svg").write_text(svg(1000, 350, "".join(b)))
 
