@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/banner.svg" width="100%" alt="Fab Castel · Engenharia Elétrica no IFBA · Robótica no GIPAR" />
+  <img src="assets/faixa.svg" width="78%" alt="Fabrícia Astrid · Engenharia Elétrica no IFBA · Robótica no GIPAR" />
 </p>
 
 <p align="center">
-  <img src="assets/typing.svg" alt="ROS 2, Gazebo, Python e C++ · Projetos em QiBuilder e Revit · Pesquisa em robótica no GIPAR · Parceria com a Embrapii" />
+  <img src="assets/terminal.svg" width="440" alt="ROS 2, Gazebo, Python e C++ · Projetos em QiBuilder e Revit · Pesquisa em robótica no GIPAR · Parceria com a Embrapii" />
 </p>
 
 <p align="center">
