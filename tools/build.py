@@ -107,3 +107,15 @@ for i,(nm,sub,g) in enumerate(tools):
              f'<rect x="-104" y="42" width="208" height="196" rx="40" fill="{PINK}"/><rect x="-97" y="49" width="194" height="182" rx="34" fill="#FFF1F7"/><g transform="translate(0 104)">{g}</g>'
              f'<text y="182" text-anchor="middle" font-size="31" fill="{INK}">{nm}</text><text y="212" text-anchor="middle" font-size="23" fill="#B0447A">{sub}</text></g>' + star(x+74,76,10,i*.7,PINK))
 (A/"tools.svg").write_text(svg(1000, 246, "".join(b)))
+
+# ---------- linguagens ----------
+langs = [("Python","python"),("C++","cplusplus"),("C","c"),("Java","openjdk"),("JavaScript","javascript"),
+         ("HTML","html5"),("CSS","css"),("Arduino","arduino"),("Linux","linux"),("Git","git")]
+b = []
+for i,(nm,f) in enumerate(langs):
+    x, y = 100+(i%5)*200, (i//5)*206
+    b.append(f'<g transform="translate({x} {y})"><path d="M-80 62L-76 17Q-74 6-64 12L-28 36ZM80 62L76 17Q74 6 64 12L28 36Z" fill="{PINK}"/><path d="M-69 38L-67 24L-50 35ZM69 38L67 24L50 35Z" fill="#FFE0EC"/>'
+             f'<rect x="-85" y="35" width="170" height="158" rx="34" fill="{PINK}"/><rect x="-79" y="41" width="158" height="146" rx="29" fill="#FFF1F7"/>'
+             f'<path transform="translate(-32 58) scale(2.67)" fill="{HOT}" d="{ic(f+".svg")}"/>'
+             f'<text y="166" text-anchor="middle" font-size="27" fill="{INK}">{nm}</text></g>' + star(x+60,y+64,8,i*.5,PINK))
+(A/"languages.svg").write_text(svg(1000, 402, "".join(b)))
