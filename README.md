@@ -1,16 +1,55 @@
-## Hi there 👋
+<p align="center">
+  <img src="assets/banner.svg" width="100%" alt="FabCastel · Engenharia Elétrica no IFBA · Robótica no GIPAR" />
+</p>
 
-<!--
-**fabcastel/fabcastel** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<p align="center">
+  <img src="assets/typing.svg" alt="Entre circuitos e gatinhos · Engenharia Elétrica no IFBA · Robótica no GIPAR · ROS 2, Gazebo, QiBuilder e Revit" />
+</p>
 
-Here are some ideas to get you started:
+<p align="center">
+  <a href="https://github.com/fabcastel?tab=repositories"><img src="https://img.shields.io/badge/Repositórios-E8478F?style=for-the-badge&logo=github&logoColor=white" alt="Repositórios" /></a>
+  <a href="https://github.com/GIPAR"><img src="https://img.shields.io/badge/GIPAR-FF8FBD?style=for-the-badge&logo=ros&logoColor=white" alt="GIPAR" /></a>
+</p>
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+### 🎀 Sobre mim
+
+- ⚡ Estudo **Engenharia Elétrica no IFBA**
+- 🤖 Faço parte do **GIPAR**, o Grupo de Inovação e Pesquisa em Automação e Robótica
+- 🔬 Trabalho em um projeto em parceria com a **Embrapii**
+- 🏠 Entre robôs no ROS 2 e projetos no QiBuilder e no Revit
+- 🐱 Apaixonada por rosa e por gatinhos
+
+<img src="assets/divider.svg" width="100%" alt="" />
+
+### 🧶 Ferramentas
+
+<p align="center">
+  <img src="assets/tools.svg" width="100%" alt="ROS 2, Gazebo, QiBuilder e Revit" />
+</p>
+
+<img src="assets/divider.svg" width="100%" alt="" />
+
+### 🌸 Trajetória
+
+| Onde | O que faço |
+| --- | --- |
+| 🤖 **[GIPAR](https://github.com/GIPAR)** | Pesquisa em automação e robótica no IFBA |
+| 🔬 **Embrapii** | Projeto em parceria |
+| 📡 **IEEE MTT-S** | Ex-secretária em Vitória da Conquista |
+| 💡 **Diretório Acadêmico** | Ex-integrante, Engenharia Elétrica |
+
+### 🚀 Projetos
+
+| Projeto | O que é |
+| --- | --- |
+| 🦽 **[NARA](https://github.com/fabcastel/noblenara)** | Cadeira de rodas autônoma do GIPAR, em migração para o ROS 2 |
+
+<img src="assets/divider.svg" width="100%" alt="" />
+
+### 🐾 Contribuições
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/fabcastel/fabcastel/output/gatinha.svg" width="100%" alt="Gatinha passeando pelas contribuições no GitHub" />
+</p>
+
+<p align="center"><sub>FabCastel &nbsp;·&nbsp; Vitória da Conquista, Bahia 🎀</sub></p>
