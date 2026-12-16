@@ -21,7 +21,13 @@
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
-### 🧶 Ferramentas
+### 💻 Linguagens e programação
+
+<p align="center">
+  <img src="assets/languages.svg" width="100%" alt="Python, C++, C, Java, JavaScript, HTML, CSS, Arduino, Linux e Git" />
+</p>
+
+### 🧶 Engenharia e robótica
 
 <p align="center">
   <img src="assets/tools.svg" width="100%" alt="ROS 2, Gazebo, QiBuilder e Revit" />
