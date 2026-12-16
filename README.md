@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/banner.svg" width="100%" alt="Fabrícia Astrid · Engenharia Elétrica no IFBA · Robótica no GIPAR" />
+  <img src="assets/banner.svg" width="100%" alt="Fab Castel · Engenharia Elétrica no IFBA · Robótica no GIPAR" />
 </p>
 
 <p align="center">
-  <img src="assets/typing.svg" alt="Entre circuitos e gatinhos · Engenharia Elétrica no IFBA · Robótica no GIPAR · ROS 2, Gazebo, QiBuilder e Revit" />
+  <img src="assets/typing.svg" alt="ROS 2, Gazebo, Python e C++ · Projetos em QiBuilder e Revit · Pesquisa em robótica no GIPAR · Parceria com a Embrapii" />
 </p>
 
 <p align="center">
@@ -21,16 +21,24 @@
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
-### 💻 Linguagens e programação
+### 🧰 Stack
 
-<p align="center">
-  <img src="assets/languages.svg" width="100%" alt="Python, C++, C, Java, JavaScript, HTML, CSS, Arduino, Linux e Git" />
+<p>
+  <b>Código</b><br>
+  <img src="https://skillicons.dev/icons?i=python,cpp,c,java,js,html,css&theme=dark" alt="Python, C++, C, Java, JavaScript, HTML, CSS" />
 </p>
 
-### 🧶 Engenharia e robótica
+<p>
+  <b>Robótica e simulação</b><br>
+  <img src="https://skillicons.dev/icons?i=ros&theme=dark" height="48" alt="ROS 2" />
+  <img src="assets/gazebo.svg" height="48" alt="Gazebo" />
+  <img src="https://skillicons.dev/icons?i=arduino,linux,git,github&theme=dark" height="48" alt="Arduino, Linux, Git, GitHub" />
+</p>
 
-<p align="center">
-  <img src="assets/tools.svg" width="100%" alt="ROS 2, Gazebo, QiBuilder e Revit" />
+<p>
+  <b>Projetos elétricos e BIM</b><br>
+  <img src="assets/qibuilder.svg" height="48" alt="QiBuilder" title="QiBuilder" />
+  <img src="assets/revit.svg" height="48" alt="Revit" title="Revit" />
 </p>
 
 <img src="assets/divider.svg" width="100%" alt="" />
