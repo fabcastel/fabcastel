@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" width="100%" alt="FabCastel · Engenharia Elétrica no IFBA · Robótica no GIPAR" />
+  <img src="assets/banner.svg" width="100%" alt="Fabrícia Astrid · Engenharia Elétrica no IFBA · Robótica no GIPAR" />
 </p>
 
 <p align="center">
@@ -58,4 +58,4 @@
   <img src="https://raw.githubusercontent.com/fabcastel/fabcastel/output/gatinha.svg" width="100%" alt="Gatinha passeando pelas contribuições no GitHub" />
 </p>
 
-<p align="center"><sub>FabCastel &nbsp;·&nbsp; Vitória da Conquista, Bahia 🎀</sub></p>
+<p align="center"><sub>Fabrícia Astrid &nbsp;·&nbsp; Vitória da Conquista, Bahia 🎀</sub></p>
