@@ -49,9 +49,9 @@ traces = "".join(f'<path d="{d}"/>' for d in ["M996 30H880l-14 14H800","M996 58H
 pads = "".join(f'<circle cx="{x}" cy="{y}" r="6"/>' for x,y in [(794,44),(874,84)])
 b = [f'<g fill="none" stroke="{PINK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity=".6">{traces}{pads}</g>']
 b.append(f'<text x="10" y="52" font-size="25" fill="{PINK}">fab@gipar:~$ whoami</text>'
-         f'<text x="6" y="142" font-size="88" fill="{HOT}" textLength="528" lengthAdjust="spacingAndGlyphs">Fab Castel</text><rect class="caret" x="548" y="76" width="36" height="70" fill="{HOT}"/>'
-         f'<text x="10" y="194" font-size="29" fill="{HOT}">&gt; Engenharia Elétrica · IFBA</text>'
-         f'<text x="10" y="234" font-size="29" fill="{HOT}">&gt; Robótica · GIPAR</text>')
+         f'<text x="8" y="132" font-size="74" fill="{HOT}" stroke="{HOT}" stroke-width="3.5" stroke-linejoin="round" textLength="650" lengthAdjust="spacingAndGlyphs">Fabrícia Astrid</text><rect class="caret" x="672" y="76" width="30" height="60" fill="{HOT}"/>'
+         f'<text x="10" y="186" font-size="29" fill="{HOT}">&gt; Engenharia Elétrica · IFBA</text>'
+         f'<text x="10" y="226" font-size="29" fill="{HOT}">&gt; Robótica · GIPAR</text>')
 b.append(f'<path d="{wire}" fill="none" stroke="{HOT}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path class="cur" d="{wire}" fill="none" stroke="#FFD34E" stroke-width="10" stroke-linecap="round"/>')
 # lampada coracao
 b.append(f'<g transform="translate(938 206)"><circle class="glow" r="50" cy="-12" fill="#FFD34E" fill-opacity=".45"/><path d="M0 14C-40-10-28-42-9-38Q-2-37 0-29Q2-37 9-38C28-42 40-10 0 14Z" fill="{HOT}"/><path d="M-17-19Q-17-28-9-29" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="-9" y="11" width="18" height="17" rx="4" fill="{PINK}"/><path d="M-9 19.500H9" stroke="{HOT}" stroke-width="2.500"/></g>')
@@ -65,8 +65,8 @@ G = "#B98AA5"
 b.append(f'<g transform="translate(590 {Y})"><path d="M-44-4C-74-2-76-30-62-38" fill="none" stroke="{G}" stroke-width="11" stroke-linecap="round"/><path d="M-50 0C-54-38-22-46 4-42S34-18 32 0Z" fill="{G}"/><ellipse cx="-30" cy="-4" rx="14" ry="7" fill="#CFA6BD"/>'
          f'<g transform="translate(14 -44) scale(.82)">{face(G, "#FFC4DC", 2.1)}</g><g class="bat" style="transform-origin:26px -10px"><path d="M26-9L52-17" stroke="#CFA6BD" stroke-width="13" stroke-linecap="round"/></g>'
          f'<g transform="translate(84 -25)"><circle r="24" fill="{HOT}"/><g fill="none" stroke="#FFC4DC" stroke-width="3.200" stroke-linecap="round"><path d="M-20-8Q0-24 19-10M-23 2Q0-14 23 0M-21 11Q0-4 21 10M-13 19Q0 9 13 19"/></g></g></g>')
-for a in [(660,60,12,0,PINK),(716,186,11,1.3,PINK),(880,180,12,.9,"#FFD34E"),(660,220,8,.2,HOT),(970,120,9,2.5,HOT),(470,262,9,1.1,PINK)]: b.append(star(*a))
-(A/"banner.svg").write_text(svg(1000, 345, "".join(b), ".caret{animation:ct 1.1s steps(1) infinite}@keyframes ct{50%{opacity:0}}", MONO))
+for a in [(700,44,12,0,PINK),(716,186,11,1.3,PINK),(880,180,12,.9,"#FFD34E"),(660,220,8,.2,HOT),(970,120,9,2.5,HOT),(470,262,9,1.1,PINK)]: b.append(star(*a))
+(A/"faixa.svg").write_text(svg(1000, 345, "".join(b), ".caret{animation:ct 1.1s steps(1) infinite}@keyframes ct{50%{opacity:0}}", MONO))
 
 # ---------- digitacao ----------
 PH = ["ROS 2 · Gazebo · Python · C++", "Projetos em QiBuilder e Revit", "Pesquisa em robótica no GIPAR", "Projeto em parceria com a Embrapii"]
@@ -79,7 +79,7 @@ for i, t in enumerate(PH):
              f'<text x="{x:.1f}" y="28" textLength="{w:.1f}" lengthAdjust="spacingAndGlyphs" clip-path="url(#c{i})">{t}</text>'
              f'<g opacity="0"><rect x="-8" y="10" width="11" height="23" fill="{HOT}"/><animateTransform attributeName="transform" type="translate" dur="{D}s" repeatCount="indefinite" values="{x+12:.1f};{x+12:.1f};{x+w+12:.1f};{x+w+12:.1f};{x+12:.1f};{x+12:.1f}" keyTimes="{kt}"/>'
              f'<animate attributeName="opacity" calcMode="discrete" dur="{D}s" repeatCount="indefinite" values="0;1;0" keyTimes="0;{k[0]:.4f};{k[3]:.4f}"/></g>')
-(A/"typing.svg").write_text(svg(600, 42, "".join(o), f"text{{font-size:22px;fill:{HOT}}}", MONO))
+(A/"terminal.svg").write_text(svg(600, 42, "".join(o), f"text{{font-size:22px;fill:{HOT}}}", MONO))
 
 # ---------- divisoria ----------
 p = "M0 24H330l6-11 12 22 12-22 12 22 12-22 12 22 6-11H598l6-11 12 22 12-22 12 22 12-22 12 22 6-11H1000"
